@@ -17,3 +17,24 @@ print(store_list)
 
 
 
+# What is the monthly total revenue for in-store sales in each of the two sales territories, over the full period covered by the data?
+store = pd.read_csv("StoreSales.csv")
+store_sales = pd.read_csv("StoreSales.csv", parse_dates=["Transaction Date"])
+
+# Q3: NY/NJ stores,keeping just the columns needed for the join
+ny_nj = stores[stores["State"].isin(["New York", "New Jersey"])]
+ny_nj = ny_nj[["Store ID", "State", "Territory Manager"]]
+
+# Keep only sales from NY/NJ stores, with territory info attached
+ny_nj_sales = store_sales.merge(ny_nj, on = "Store ID")
+
+# Q4: Monthly revenue per territory
+monthly = (
+    ny_nj_sales
+    .groupby([ny_nj_sales["Transaction Date"].dt.to_period("M"), "Territory Manager"])["Sale Amount"]
+    .sum()
+    .unstack()
+)
+print(monthly)
+
+
