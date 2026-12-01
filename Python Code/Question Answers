@@ -1,0 +1,19 @@
+# Who are the territory managers for the sales territories assigned? What are the store ID's and cities for the stores in each assigned sales territory?
+stores= pd.read_csv("StoreDetail.csv") 
+
+ny_nj = stores[stores["State"].isin(["New York", "New Jersey"])]
+
+# Q1: Territory managers for the NY/NJ territory 
+managers = ny_nj[["State", "Territory Manager"]].drop_duplicates()
+print(managers)
+
+# Q2: Store ID's and cities for each territory
+store_list = (
+    ny_nj[["Territory Manager", "Store ID", "Store Location"]]
+    .sort_values(["Territory Manager", "Store ID"])
+    .reset_index(drop=True)
+)
+print(store_list)
+
+
+
