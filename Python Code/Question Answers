@@ -38,3 +38,31 @@ monthly = (
 print(monthly)
 
 
+
+# How would you rank the sales performance of each store in each sales territory? Which are the top-performing stores?
+
+# Q5. Total sales per store
+
+store_totals = (
+    ny_nj_sales.groupby(["Territory Manager", "Store ID", "Store Location"])["Sale Amount"]
+    .sum()
+    .reset_index()
+)
+
+# Q6. Rank stores within each territory
+
+store_totals["Rank"] = (
+    store_totals.groupby("Territory Manager")["Sale Amount"]
+    .rank(ascending = False)
+    .astype(int)
+)
+
+store_totals = store_totals.sort_values(["Territory Manager", "Rank"])
+print(store_totals)
+
+# Rankings 
+
+top_stores = store_totals[store_totals["Rank"] <= 3]
+print(top_stores)
+
+
