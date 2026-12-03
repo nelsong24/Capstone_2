@@ -65,4 +65,18 @@ print(store_totals)
 top_stores = store_totals[store_totals["Rank"] <= 3]
 print(top_stores)
 
+MATPLOTLIB CODE BELOW
+
+fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+for ax, (manager, group) in zip(axes, store_totals.groupby("Territory Manager")):
+    group = group.sort_values("Sale Amount")
+    ax.barh(group["Store Location"], group["Sale Amount"])
+    ax.set_title(manager)
+    ax.set_xlabel("Total Sales ($)")
+
+plt.tight_layout()
+plt.show
+
+
 
