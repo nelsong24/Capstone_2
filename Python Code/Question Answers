@@ -80,3 +80,31 @@ plt.show
 
 
 
+# Comparing the customer ID from the customer data list with the rewards ID from the sales data, who were the top customers in each sales territory?
+
+# Q7.
+
+top_customers = store_sales.merge(customers, left_on = "RewardsID", right_on = "cust_id")
+top_customers[top_customers["Store ID"].isin(ny_nj_stores)].groupby(["RewardsID"])["Sale Amount"].sum().rank(ascending = False).astype(int)
+
+
+
+# What is the number of transactions per month by product category in each assigned territory? What is the total sales revenue per month by category? What might this tell you about the most popular products, and where could there be opportunity for growth?
+
+# Q8.
+
+product_sales = store_sales.merge(products, on = "Prod Num").merge(product_categories, on = "CategoryID")
+product_sales[product_sales["Store ID"].isin(ny_nj_stores)].groupby([product_sales["Transaction Date"].dt.to_period("M"), "Category"])["Sale Amount"].count()
+
+
+
+# Q9.
+
+product_sales[product_sales["Store ID"].isin(ny_nj_stores)].groupby([product_sales["Transaction Date"].dt.to_period("M"), "Category"])["Sale Amount"].sum()
+
+
+
+# What is your recommendation for where  to focus marketing attention in the next quarter?
+
+# Technology and Accessories are thriving, not surprising in this day and age. Focusing more on Books or Stationery and Supplies would be supremely beneficial. Or, you could double your efforts and focus more on what's already thriving.
+# I would favor the former option. 
