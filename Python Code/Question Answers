@@ -102,7 +102,7 @@ product_sales[product_sales["Store ID"].isin(ny_nj_stores)].groupby([product_sal
 
 product_sales[product_sales["Store ID"].isin(ny_nj_stores)].groupby([product_sales["Transaction Date"].dt.to_period("M"), "Category"])["Sale Amount"].sum()
 
-
+monthly_category.plot(title = "Monthly Sales by Category", figsize = (12, 6), xlabel = "Month", ylabel = "Sales ($)")
 
 # What is your recommendation for where  to focus marketing attention in the next quarter?
 
