@@ -89,4 +89,4 @@ store_totals["Rank"] = (
 
 ## Author
 
-[Your Name]
+[Nelson Goodman]
